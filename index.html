@@ -19,6 +19,14 @@ html, body {
   width: 100vw;
   height: 100vh;
   object-fit: contain;
+  display: none;
+}
+
+#video {
+  width: 100vw;
+  height: 100vh;
+  object-fit: contain;
+  display: none;
 }
 </style>
 </head>
@@ -27,32 +35,103 @@ html, body {
 
 <img id="schermo" alt="Comunicazioni Staffroom">
 
+<video id="video" autoplay muted playsinline></video>
+
 <script>
-const immagini = [
-  "PHOTO-2026-10-21-19-58-47.jpg",
-  "a7b9d3bf-f1da-4c61-9881-fadd9273d511.jpg"
-];
 
-let precedentementeMostrata = -1;
+let contenuti = [];
+let ultimoIndice = -1;
+let timer = null;
 
-function cambiaImmagine() {
+const immagine = document.getElementById("schermo");
+const video = document.getElementById("video");
+
+async function aggiornaContenuti() {
+  try {
+    const risposta = await fetch(
+      "contenuti.json?t=" + Date.now(),
+      { cache: "no-store" }
+    );
+
+    if (!risposta.ok) {
+      throw new Error("Errore caricamento contenuti");
+    }
+
+    const dati = await risposta.json();
+
+    if (Array.isArray(dati.contenuti)) {
+      contenuti = dati.contenuti;
+    }
+
+  } catch (errore) {
+    console.log("Aggiornamento non disponibile", errore);
+  }
+}
+
+function mostraContenuto() {
+
+  if (contenuti.length === 0) {
+    return;
+  }
+
+  clearTimeout(timer);
+
   let indice;
 
-  if (immagini.length === 1) {
+  if (contenuti.length === 1) {
     indice = 0;
   } else {
     do {
-      indice = Math.floor(Math.random() * immagini.length);
-    } while (indice === precedentementeMostrata);
+      indice = Math.floor(Math.random() * contenuti.length);
+    } while (indice === ultimoIndice);
   }
 
-  precedentementeMostrata = indice;
+  ultimoIndice = indice;
 
-  document.getElementById("schermo").src =
-    immagini[indice];
+  const contenuto = contenuti[indice];
+
+  immagine.style.display = "none";
+  video.style.display = "none";
+
+  video.pause();
+  video.removeAttribute("src");
+  video.load();
+
+  if (contenuto.tipo === "immagine") {
+
+    immagine.src = contenuto.file;
+    immagine.style.display = "block";
+
+    timer = setTimeout(
+      mostraContenuto,
+      (contenuto.durata || 15) * 1000
+    );
+
+  } else if (contenuto.tipo === "video") {
+
+    video.src = contenuto.file;
+    video.style.display = "block";
+
+    video.play().catch(() => {
+      timer = setTimeout(mostraContenuto, 3000);
+    });
+
+    video.onended = mostraContenuto;
+
+  } else {
+    timer = setTimeout(mostraContenuto, 1000);
+  }
 }
 
-cambiaImmagine();
+async function avvia() {
+  await aggiornaContenuti();
+  mostraContenuto();
 
-setInterval(cambiaImmagine, 15000);
+  setInterval(aggiornaContenuti, 60000);
+}
+
+avvia();
+
 </script>
+</body>
+</html>
