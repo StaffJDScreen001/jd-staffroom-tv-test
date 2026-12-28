@@ -13,6 +13,11 @@
     {
       "tipo": "video",
       "file": "INIZIATIVE schermi.mp4"
+    },
+    {
+      "tipo": "immagine",
+      "file": "media/1798468583454-Marrocco.jpeg",
+      "durata": 10
     }
   ]
 }
