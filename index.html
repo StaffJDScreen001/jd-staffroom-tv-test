@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>JD Staffroom TV</title>
+
+<style>
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  background: black;
+  overflow: hidden;
+}
+
+#schermo {
+  width: 100vw;
+  height: 100vh;
+  object-fit: contain;
+}
+</style>
+</head>
+
+<body>
+
+<img id="schermo" alt="Comunicazioni Staffroom">
+
+<script>
+const immagini = [
+  "comunicazione1.jpg",
+  "comunicazione2.jpg"
+];
+
+let precedentementeMostrata = -1;
+
+function cambiaImmagine() {
+  let indice;
+
+  if (immagini.length === 1) {
+    indice = 0;
+  } else {
+    do {
+      indice = Math.floor(Math.random() * immagini.length);
+    } while (indice === precedentementeMostrata);
+  }
+
+  precedentementeMostrata = indice;
+
+  document.getElementById("schermo").src =
+    immagini[indice];
+}
+
+cambiaImmagine();
+
+setInterval(cambiaImmagine, 15000);
+</script>
