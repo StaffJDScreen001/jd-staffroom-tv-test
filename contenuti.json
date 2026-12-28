@@ -9,6 +9,10 @@
       "tipo": "immagine",
       "file": "a7b9d3bf-f1da-4c61-9881-fadd9273d511.jpg",
       "durata": 15
+    },
+    {
+      "tipo": "video",
+      "file": "video-prova.mp4"
     }
   ]
 }
