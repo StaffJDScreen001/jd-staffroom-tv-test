@@ -611,6 +611,12 @@
       "nome": "Milano Head Quarter, Le Petit",
       "tipo": "head_office",
       "attivo": true
+    },
+    {
+      "id": "8888",
+      "nome": "Negozio test",
+      "tipo": "negozio",
+      "attivo": true
     }
   ]
 }
