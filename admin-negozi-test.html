@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>JD Staffroom TV - Gestione Negozi TEST</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f2f4f6;
+  color: #20252b;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #111;
+  color: white;
+  text-align: center;
+  padding: 25px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 26px;
+}
+
+header p {
+  margin: 10px 0 0;
+}
+
+main {
+  max-width: 900px;
+  margin: 25px auto;
+  padding: 0 15px;
+}
+
+section {
+  background: white;
+  border-radius: 10px;
+  padding: 22px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px #00000012;
+}
+
+h2 {
+  margin-top: 0;
+  font-size: 20px;
+}
+
+label {
+  display: block;
+  margin: 12px 0 6px;
+  font-weight: bold;
+}
+
+input {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #aaa;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+button {
+  background: #111;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 11px 15px;
+  margin: 8px 6px 0 0;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+button.secondary {
+  background: #425466;
+}
+
+button.danger {
+  background: #ae2920;
+}
+
+button.success {
+  background: #166534;
+}
+
+#stato {
+  padding: 14px;
+  border-radius: 8px;
+  background: #e0f2fe;
+  margin-bottom: 20px;
+  overflow-wrap: anywhere;
+}
+
+#stato.ok {
+  background: #dcfce7;
+}
+
+#stato.errore {
+  background: #fee2e2;
+}
+
+.negozio {
+  border-top: 1px solid #ddd;
+  padding: 16px 0;
+}
+
+.negozio strong {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.attivo {
+  color: #166534;
+  font-weight: bold;
+}
+
+.inattivo {
+  color: #ae2920;
+  font-weight: bold;
+}
+
+.info {
+  color: #58636f;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+#elenco {
+  max-height: 550px;
+  overflow-y: auto;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #1474bf;
+  outline-offset: 2px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>JD STAFFROOM TV</h1>
+  <p>Gestione negozi - Versione TEST</p>
+</header>
+
+<main>
+
+<div id="stato" role="status" aria-live="polite">
+  Inserisci il token GitHub per iniziare.
+</div>
+
+<section>
+  <h2>1. Accesso</h2>
+
+  <label for="token">Token GitHub</label>
+
+  <input
+    id="token"
+    type="password"
+    autocomplete="off"
+    placeholder="Incolla il token">
+
+  <button id="accedi" type="button">
+    Accedi
+  </button>
+
+  <button id="esci" type="button" disabled>
+    Esci
+  </button>
+
+  <p class="info">
+    Il token rimane nella memoria temporanea della pagina.
+    Non viene salvato nel repository.
+  </p>
+</section>
+
+<section>
+  <h2>2. Aggiungi un negozio</h2>
+
+  <label for="branch">Codice Branch</label>
+
+  <input
+    id="branch"
+    type="text"
+    inputmode="numeric"
+    placeholder="Esempio: 8888">
+
+  <label for="nome">Nome negozio</label>
+
+  <input
+    id="nome"
+    type="text"
+    placeholder="Esempio: Negozio Test">
+
+  <button id="aggiungi" type="button" disabled>
+    Aggiungi negozio
+  </button>
+
+  <p class="info">
+    Il codice Branch deve essere univoco.
+    Per il primo test utilizzeremo 8888.
+  </p>
+</section>
+
+<section>
+  <h2>3. Elenco negozi</h2>
+
+  <label for="ricerca">Cerca negozio</label>
+
+  <input
+    id="ricerca"
+    type="search"
+    placeholder="Cerca per Branch o nome">
+
+  <p id="totale"></p>
+
+  <div id="elenco">
+    Effettua l'accesso per visualizzare le sedi.
+  </div>
+</section>
+
+</main>
+
+<script>
+"use strict";
+
+const OWNER = "staffjdscreen001";
+const REPO = "jd-staffroom-tv-test";
+const BRANCH = "main";
+
+const API =
+  `https://api.github.com/repos/${OWNER}/${REPO}/contents/negozi.json`;
+
+const URL_PLAYER =
+  "https://staffjdscreen001.github.io/" +
+  "jd-staffroom-tv-test/player-negozi.html?store=";
+
+const $ = id => document.getElementById(id);
+
+let token = "";
+let negozi = [];
+let sha = "";
+let occupato = false;
+
+function messaggio(testo, tipo = "") {
+  $("stato").textContent = testo;
+  $("stato").className = tipo;
+}
+
+function controlli() {
+  const pronto = Boolean(token) && !occupato;
+
+  $("accedi").disabled = occupato;
+  $("esci").disabled = !token || occupato;
+  $("aggiungi").disabled = !pronto;
+}
+
+function codifica(testo) {
+  const bytes = new TextEncoder().encode(testo);
+  let binario = "";
+
+  for (let i = 0; i < bytes.length; i += 8192) {
+    binario += String.fromCharCode(
+      ...bytes.subarray(i, i + 8192)
+    );
+  }
+
+  return btoa(binario);
+}
+
+function decodifica(testo) {
+  const binario = atob(
+    testo.replace(/\s/g, "")
+  );
+
+  const bytes = Uint8Array.from(
+    binario,
+    c => c.charCodeAt(0)
+  );
+
+  return new TextDecoder().decode(bytes);
+}
+
+async function richiesta(opzioni = {}) {
+  const risposta = await fetch(API, {
+    ...opzioni,
+    headers: {
+      "Authorization": `Bearer ${token}`,
+      "Accept": "application/vnd.github+json",
+      "X-GitHub-Api-Version": "2022-11-28",
+      "Content-Type": "application/json",
+      ...(opzioni.headers || {})
+    }
+  });
+
+  if (!risposta.ok) {
+    let dettaglio = "";
+
+    try {
+      const errore = await risposta.json();
+      dettaglio = errore.message || "";
+    } catch (_) {}
+
+    throw new Error(
+      `GitHub ${risposta.status}: ${dettaglio}`
+    );
+  }
+
+  return risposta.json();
+}
+
+async function caricaNegozi() {
+  const risultato = await richiesta();
+
+  const dati = JSON.parse(
+    decodifica(risultato.content)
+  );
+
+  if (!Array.isArray(dati.negozi)) {
+    throw new Error("Formato negozi.json non valido");
+  }
+
+  negozi = dati.negozi;
+  sha = risultato.sha;
+
+  disegnaElenco();
+}
+
+async function salvaNegozi(nuoviNegozi, descrizione) {
+  // Controlla che nessuno abbia modificato il file.
+  const versione = await richiesta();
+
+  if (versione.sha !== sha) {
+    throw new Error(
+      "L'elenco è stato modificato nel frattempo. " +
+      "Ricarica la pagina prima di salvare."
+    );
+  }
+
+  const contenuto = JSON.stringify(
+    { negozi: nuoviNegozi },
+    null,
+    2
+  );
+
+  const risultato = await richiesta({
+    method: "PUT",
+    body: JSON.stringify({
+      message: descrizione,
+      content: codifica(contenuto),
+      sha: sha,
+      branch: BRANCH
+    })
+  });
+
+  sha = risultato.content.sha;
+  negozi = nuoviNegozi;
+
+  disegnaElenco();
+}
+
+async function esegui(azione) {
+  if (occupato) return;
+
+  occupato = true;
+  controlli();
+
+  try {
+    await azione();
+  } catch (errore) {
+    messaggio(errore.message, "errore");
+  } finally {
+    occupato = false;
+    controlli();
+    disegnaElenco();
+  }
+}
+
+function disegnaElenco() {
+  const elenco = $("elenco");
+  elenco.replaceChildren();
+
+  if (!token) {
+    $("totale").textContent = "";
+    elenco.textContent = "Effettua l'accesso.";
+    return;
+  }
+
+  const filtro = $("ricerca").value
+    .trim()
+    .toLowerCase();
+
+  const risultati = negozi.filter(n =>
+    String(n.id).includes(filtro) ||
+    String(n.nome).toLowerCase().includes(filtro)
+  );
+
+  const attivi = negozi.filter(
+    n => n.attivo === true
+  ).length;
+
+  $("totale").textContent =
+    `${negozi.length} sedi registrate, ` +
+    `${attivi} attive, ` +
+    `${negozi.length - attivi} disattivate.`;
+
+  risultati.forEach(negozio => {
+    const riga = document.createElement("div");
+    riga.className = "negozio";
+
+    const titolo = document.createElement("strong");
+    titolo.textContent =
+      `${negozio.id} - ${negozio.nome}`;
+
+    const stato = document.createElement("div");
+    stato.textContent =
+      negozio.attivo ? "Attivo" : "Disattivato";
+
+    stato.className =
+      negozio.attivo ? "attivo" : "inattivo";
+
+    const modifica = document.createElement("button");
+    modifica.type = "button";
+    modifica.textContent = "Modifica nome";
+    modifica.disabled = occupato;
+
+    modifica.addEventListener("click", () => {
+      modificaNome(negozio.id);
+    });
+
+    const attiva = document.createElement("button");
+    attiva.type = "button";
+    attiva.textContent =
+      negozio.attivo ? "Disattiva" : "Riattiva";
+
+    attiva.className =
+      negozio.attivo ? "danger" : "success";
+
+    attiva.disabled = occupato;
+
+    attiva.addEventListener("click", () => {
+      cambiaStato(negozio.id);
+    });
+
+    const copia = document.createElement("button");
+    copia.type = "button";
+    copia.className = "secondary";
+    copia.textContent = "Copia URL TV";
+
+    copia.addEventListener("click", async () => {
+      const url = URL_PLAYER + encodeURIComponent(negozio.id);
+
+      try {
+        await navigator.clipboard.writeText(url);
+        messaggio("URL copiato: " + url, "ok");
+      } catch (_) {
+        window.prompt("Copia questo URL:", url);
+      }
+    });
+
+    riga.append(
+      titolo,
+      stato,
+      modifica,
+      attiva,
+      copia
+    );
+
+    elenco.append(riga);
+  });
+
+  if (risultati.length === 0) {
+    elenco.textContent = "Nessun negozio trovato.";
+  }
+}
+
+$("accedi").addEventListener("click", () => {
+  esegui(async () => {
+    const valore = $("token").value.trim();
+
+    if (!valore) {
+      throw new Error("Inserisci il token GitHub.");
+    }
+
+    token = valore;
+    $("token").value = "";
+
+    try {
+      await caricaNegozi();
+      messaggio("Accesso riuscito. Elenco negozi caricato.", "ok");
+    } catch (errore) {
+      token = "";
+      throw errore;
+    }
+  });
+});
+
+$("esci").addEventListener("click", () => {
+  token = "";
+  negozi = [];
+  sha = "";
+
+  controlli();
+  disegnaElenco();
+  messaggio("Sessione terminata.");
+});
+
+$("ricerca").addEventListener(
+  "input",
+  disegnaElenco
+);
+
+$("aggiungi").addEventListener("click", () => {
+  esegui(async () => {
+    const id = $("branch").value.trim();
+    const nome = $("nome").value.trim();
+
+    if (!/^[0-9]{1,10}$/.test(id)) {
+      throw new Error(
+        "Il Branch deve contenere da 1 a 10 cifre."
+      );
+    }
+
+    if (!nome || nome.length > 150) {
+      throw new Error(
+        "Inserisci un nome valido, massimo 150 caratteri."
+      );
+    }
+
+    if (negozi.some(n => String(n.id) === id)) {
+      throw new Error(
+        "Questo Branch esiste già."
+      );
+    }
+
+    const nuovo = {
+      id: id,
+      nome: nome,
+      tipo: "negozio",
+      attivo: true
+    };
+
+    const aggiornati = [...negozi, nuovo];
+
+    await salvaNegozi(
+      aggiornati,
+      "Aggiungi negozio " + id
+    );
+
+    $("branch").value = "";
+    $("nome").value = "";
+
+    messaggio(
+      "Negozio " + id + " aggiunto correttamente.",
+      "ok"
+    );
+  });
+});
+
+function modificaNome(id) {
+  const negozio = negozi.find(
+    n => String(n.id) === String(id)
+  );
+
+  if (!negozio) return;
+
+  const nome = window.prompt(
+    "Nuovo nome del negozio:",
+    negozio.nome
+  );
+
+  if (nome === null) return;
+
+  const pulito = nome.trim();
+
+  if (!pulito || pulito.length > 150) {
+    messaggio("Nome non valido.", "errore");
+    return;
+  }
+
+  esegui(async () => {
+    const aggiornati = negozi.map(n =>
+      String(n.id) === String(id)
+        ? { ...n, nome: pulito }
+        : n
+    );
+
+    await salvaNegozi(
+      aggiornati,
+      "Modifica negozio " + id
+    );
+
+    messaggio(
+      "Nome del negozio aggiornato.",
+      "ok"
+    );
+  });
+}
+
+function cambiaStato(id) {
+  const negozio = negozi.find(
+    n => String(n.id) === String(id)
+  );
+
+  if (!negozio) return;
+
+  const nuovoStato = !negozio.attivo;
+
+  const azione = nuovoStato
+    ? "riattivare"
+    : "disattivare";
+
+  if (!confirm(
+    `Vuoi ${azione} il Branch ${id}?`
+  )) {
+    return;
+  }
+
+  esegui(async () => {
+    const aggiornati = negozi.map(n =>
+      String(n.id) === String(id)
+        ? { ...n, attivo: nuovoStato }
+        : n
+    );
+
+    await salvaNegozi(
+      aggiornati,
+      `${azione} Branch ${id}`
+    );
+
+    messaggio(
+      `Branch ${id} ${nuovoStato ? "riattivato" : "disattivato"}.`,
+      "ok"
+    );
+  });
+}
+
+controlli();
+</script>
+
+</body>
+</html>
