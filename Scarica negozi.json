@@ -1,0 +1,616 @@
+{
+  "negozi": [
+    {
+      "id": "1065",
+      "nome": "Verona C.C. \"Adigeo\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "1143",
+      "nome": "Villesse C.C. \"Tiare Shopping Center\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "1145",
+      "nome": "Portogruaro C.C. \"Adriatico\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "1146",
+      "nome": "Marcon C.C. \"Valecenter\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "1152",
+      "nome": "Conegliano \"C.C Conè\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "1869",
+      "nome": "Verona C.C. \"La Grande Mela\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "1880",
+      "nome": "Venezia C.C. \"Nave De Vero\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2046",
+      "nome": "Vicenza C.C \"Palladio\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2054",
+      "nome": "Fiume Veneto C.C. \"Granfiume\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2056",
+      "nome": "Pergine C.C. \"Shop Center Valsugana\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2365",
+      "nome": "Martignacco C.C. \"Città Fiera\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2568",
+      "nome": "Ferrara C.C. \"Il Castello\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "1087",
+      "nome": "Bologna Villanova C.C. \"Centronova\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "1150",
+      "nome": "Rimini C.C. \"Le Befane\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "1637",
+      "nome": "Firenze C.C. \"I Gigli\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "1871",
+      "nome": "Casalecchio di Reno C.C. \"Shopville Gran Reno\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2004",
+      "nome": "Colonnella C.C. \"Val Vibrata\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2026",
+      "nome": "Pescara C.C. \"Pescara Nord\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2055",
+      "nome": "Livorno C.C. \"Fonti Del Corallo\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2117",
+      "nome": "Livorno C.C. \"Porta a Mare\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2129",
+      "nome": "Forlì C.C. \"Punta di Ferro\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2297",
+      "nome": "Chieti C.C. \"Megalò\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2315",
+      "nome": "Fano C.C. \"Fano\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2512",
+      "nome": "Ravenna C.C \"Esp\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2651",
+      "nome": "Teramo C.C. \"Gran Sasso\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "462",
+      "nome": "Catania C.C. \"Porte Di Catania\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "539",
+      "nome": "Catania C.C. \"Etnapolis\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "1542",
+      "nome": "Maida C.C. \"2 Mari\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2044",
+      "nome": "Palermo C.C. \"Forum\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2047",
+      "nome": "Olbia C.C. \"Olbia Mare\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2048",
+      "nome": "Sassari C.C. \"Porte di Sassari\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2085",
+      "nome": "Catania C.C. \"Centro Sicilia\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2098",
+      "nome": "Quartucciu C.C. \"Le Vele\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2197",
+      "nome": "Vibo Valentia C.C. \"Vibo Center\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2247",
+      "nome": "Palermo C.C. \"Conca D'oro\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2311",
+      "nome": "Siracusa C.C. \"Parco Commerciale Belvedere\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2339",
+      "nome": "Palermo C.C. \"Poseidon\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "743",
+      "nome": "Roma C.C. \"Roma Est\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "1269",
+      "nome": "Fiumicino C.C. \"The Wow Side Shopping Center\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "1334",
+      "nome": "Roma  C.C. \"Tor Vergata\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "1452",
+      "nome": "Roma C.C. \"Maximo Shopping Center\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "1469",
+      "nome": "Aprilia C.C. \"Aprilia 2\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "1765",
+      "nome": "Roma C.C. \"GranRoma\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "1985",
+      "nome": "Roma C.C. \"La Porta di Roma\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2043",
+      "nome": "Fiumicino C.C.\"Parco Da Vinci\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2175",
+      "nome": "Roma C.C. \"Castel Romano\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2176",
+      "nome": "Roma C.C. \"Tiburtino Shopping Center\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2370",
+      "nome": "Civitavecchia C.C. \"La Scaglia\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2519",
+      "nome": "Roma C.C. \"Forum\" Stazione Termini",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2629",
+      "nome": "Roma C.C. \"Aura\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "1531",
+      "nome": "Sesto San Giovanni C.C. \"Sarca\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "1563",
+      "nome": "Limbiate C.C. \"Carrefour\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "1870",
+      "nome": "Rozzano C.C. \"Fiordaliso\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "1969",
+      "nome": "Milano Carugate \"C.C. Carosello\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2049",
+      "nome": "Novate C.C. \"Metropoli\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2052",
+      "nome": "Paderno Dugnano C.C. \"Brianza\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2084",
+      "nome": "Busnago C.C. \"Globo\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2119",
+      "nome": "Milano C.C. \"Merlata Bloom\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2149",
+      "nome": "Arese C.C. \"Il Centro\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2368",
+      "nome": "Milano \"Stazione Centrale\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2560",
+      "nome": "Montano Lucino C.C. \"La Porta d'Europa\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "1187",
+      "nome": "Marcianise C.C. \"Campania\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "1352",
+      "nome": "Nola C.C. \"Vulcano Buono\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "1525",
+      "nome": "Afragola C.C. \"Le Porte Di Napoli\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "1916",
+      "nome": "Brindisi C.C. \"Le Colonne\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "1970",
+      "nome": "Bari C.C. \"Bariblu\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2051",
+      "nome": "Taranto C.C. \"Mongolfiera\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2128",
+      "nome": "Foggia C.C \"GrandApulia\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2131",
+      "nome": "Torre Annunziata C.C. \"Maximall Pompeii\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2296",
+      "nome": "Napoli C.C. \"La Birreria\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2546",
+      "nome": "Benevento C.C. \" Buonvento\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2547",
+      "nome": "Giugliano in Campania C.C. \"Grande Sud\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2650",
+      "nome": "Lecce",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2659",
+      "nome": "Pontecagnano C.C. \"Maximall Pontecagnano\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2664",
+      "nome": "Molfetta C.C. \"Gran shopping Mongolfiera\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "578",
+      "nome": "Brescia C.C. \"Elnos Shopping\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "1140",
+      "nome": "Affi C.C. \"Grand'Affi Shopping Center\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "1141",
+      "nome": "Bolzano C.C. \"Twenty Shopping Center\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "1147",
+      "nome": "Lonato C.C. \"Il Leone\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "1510",
+      "nome": "Cremona C.C. \"Cremona Po\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "1566",
+      "nome": "Lodi C.C. \"Belpo\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "1737",
+      "nome": "Merano Lagundo C.C. \"Algo Shopping Center\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "1778",
+      "nome": "Erbusco C.C. \"Le Porte Franche\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2148",
+      "nome": "Orio Al Serio C.C. \"Orio Center\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2174",
+      "nome": "Curno C.C. \"Curno\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2410",
+      "nome": "Bolzano C.C. \"Walther Park\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2561",
+      "nome": "Lecco C.C. \"Meridiana\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2612",
+      "nome": "Antegnate C.C. \"Gran Shopping\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "1098",
+      "nome": "Torino Lingotto C.C. \"8 Gallery\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "1204",
+      "nome": "Biella C.C. \"Gli Orsi\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "1205",
+      "nome": "La Spezia C.C. \"Le Terrazze\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "1976",
+      "nome": "Torino Le Gru C.C. \"Le Gru\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2045",
+      "nome": "Settimo Torinese C.C. \"Settimo Cielo Retail Park\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2050",
+      "nome": "Novara C.C. \"San Martino 2\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2053",
+      "nome": "Pavone C.C. \"Bennet\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2086",
+      "nome": "Torino C.C. \"To Dream\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2099",
+      "nome": "Modena C.C. \"Grandemilia\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2218",
+      "nome": "Torino C.C. \"Mondojuve Shopping Village\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2237",
+      "nome": "Parma C.C. \"Promenade\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2338",
+      "nome": "Montebello C.C. \"Montebello\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "2534",
+      "nome": "Reggio Emilia C.C. \"I Petali\"",
+      "tipo": "negozio",
+      "attivo": true
+    },
+    {
+      "id": "9999",
+      "nome": "Milano Head Quarter, Le Petit",
+      "tipo": "head_office",
+      "attivo": true
+    }
+  ]
+}
