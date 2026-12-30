@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JD Staffroom TV - Player Negozi</title>
+
+<style>
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  background: black;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+
+#immagine, #video {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: none;
+}
+
+#messaggio {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  font-size: 28px;
+  padding: 30px;
+  box-sizing: border-box;
+}
+</style>
+</head>
+
+<body>
+
+<div id="messaggio">Caricamento JD Staffroom TV...</div>
+
+<img id="immagine" alt="Comunicazione aziendale">
+
+<video id="video" muted playsinline preload="auto"></video>
+
+<script>
+"use strict";
+
+const PARAMETRI = new URLSearchParams(window.location.search);
+const BRANCH = PARAMETRI.get("store");
+
+const immagine = document.getElementById("immagine");
+const video = document.getElementById("video");
+const messaggio = document.getElementById("messaggio");
+
+let contenuti = [];
+let ultimoFile = "";
+let timer = null;
+let negozioAttivo = false;
+let generazione = 0;
+
+function mostraMessaggio(testo) {
+  messaggio.textContent = testo;
+  messaggio.style.display = "flex";
+  immagine.style.display = "none";
+  video.style.display = "none";
+}
+
+function fermaRiproduzione() {
+  clearTimeout(timer);
+  generazione++;
+  video.pause();
+  video.removeAttribute("src");
+  video.load();
+  video.onended = null;
+  video.onerror = null;
+  immagine.onload = null;
+  immagine.onerror = null;
+  immagine.style.display = "none";
+  video.style.display = "none";
+}
+
+async function leggiJSON(nome) {
+  const risposta = await fetch(
+    nome + "?t=" + Date.now(),
+    { cache: "no-store" }
+  );
+
+  if (!risposta.ok) {
+    throw new Error("Impossibile leggere " + nome);
+  }
+
+  return risposta.json();
+}
+
+function filtraContenuti(lista) {
+  return lista.filter(item => {
+    if (!item || !item.file) return false;
+
+    if (item.tipo !== "immagine" && item.tipo !== "video") {
+      return false;
+    }
+
+    // I vecchi contenuti senza destinatari restano visibili a tutti.
+    if (!Array.isArray(item.destinatari)) {
+      return true;
+    }
+
+    return item.destinatari.some(
+      d => String(d) === "tutti" || String(d) === BRANCH
+    );
+  });
+}
+
+async function aggiorna() {
+  try {
+    const datiNegozi = await leggiJSON("negozi.json");
+
+    if (!Array.isArray(datiNegozi.negozi)) {
+      throw new Error("Elenco negozi non valido");
+    }
+
+    const negozio = datiNegozi.negozi.find(
+      n => String(n.id) === BRANCH
+    );
+
+    if (!negozio || negozio.attivo !== true) {
+      negozioAttivo = false;
+      contenuti = [];
+      fermaRiproduzione();
+      mostraMessaggio(
+        negozio ? "Negozio disattivato" : "Branch non riconosciuto"
+      );
+      return;
+    }
+
+    negozioAttivo = true;
+
+    const dati = await leggiJSON("contenuti.json");
+
+    if (!Array.isArray(dati.contenuti)) {
+      throw new Error("Elenco contenuti non valido");
+    }
+
+    const nuoviContenuti = filtraContenuti(dati.contenuti);
+    contenuti = nuoviContenuti;
+
+    if (contenuti.length === 0) {
+      fermaRiproduzione();
+      mostraMessaggio("Nessun contenuto disponibile");
+      return;
+    }
+
+    // Se un contenuto è stato rimosso, passiamo al successivo.
+    const fileAttuale =
+      immagine.style.display === "block"
+        ? immagine.getAttribute("src")
+        : video.getAttribute("src");
+
+    if (
+      fileAttuale &&
+      !contenuti.some(c => c.file === fileAttuale)
+    ) {
+      fermaRiproduzione();
+      mostraContenuto();
+    }
+
+  } catch (errore) {
+    console.log("Aggiornamento non disponibile:", errore);
+    if (!negozioAttivo) {
+      mostraMessaggio("Connessione non disponibile");
+    }
+  }
+}
+
+function mostraContenuto() {
+  if (!negozioAttivo || contenuti.length === 0) {
+    return;
+  }
+
+  fermaRiproduzione();
+
+  let disponibili = contenuti.filter(c => c.file !== ultimoFile);
+
+  if (disponibili.length === 0) {
+    disponibili = contenuti;
+  }
+
+  const contenuto =
+    disponibili[Math.floor(Math.random() * disponibili.length)];
+
+  ultimoFile = contenuto.file;
+
+  const sessione = generazione;
+  messaggio.style.display = "none";
+
+  if (contenuto.tipo === "immagine") {
+    immagine.onload = () => {
+      if (sessione !== generazione) return;
+
+      immagine.style.display = "block";
+
+      const durata = Number(contenuto.durata);
+      const secondi =
+        Number.isFinite(durata) && durata > 0 ? durata : 15;
+
+      timer = setTimeout(mostraContenuto, secondi * 1000);
+    };
+
+    immagine.onerror = () => {
+      if (sessione !== generazione) return;
+      timer = setTimeout(mostraContenuto, 2000);
+    };
+
+    immagine.src = contenuto.file;
+
+  } else if (contenuto.tipo === "video") {
+    video.onended = () => {
+      if (sessione === generazione) mostraContenuto();
+    };
+
+    video.onerror = () => {
+      if (sessione === generazione) {
+        timer = setTimeout(mostraContenuto, 2000);
+      }
+    };
+
+    video.src = contenuto.file;
+    video.style.display = "block";
+
+    video.play().catch(() => {
+      if (sessione === generazione) {
+        timer = setTimeout(mostraContenuto, 2000);
+      }
+    });
+  }
+}
+
+async function avvia() {
+  if (!BRANCH) {
+    mostraMessaggio("Codice Branch mancante nell'indirizzo");
+    return;
+  }
+
+  await aggiorna();
+
+  if (negozioAttivo && contenuti.length > 0) {
+    mostraContenuto();
+  }
+
+  setInterval(async () => {
+    const prima = negozioAttivo;
+    await aggiorna();
+
+    if (!prima && negozioAttivo && contenuti.length > 0) {
+      mostraContenuto();
+    }
+  }, 60000);
+}
+
+avvia();
+</script>
+
+</body>
+</html>
