@@ -616,7 +616,7 @@
       "id": "8888",
       "nome": "Negozio test",
       "tipo": "negozio",
-      "attivo": true
+      "attivo": false
     }
   ]
 }
