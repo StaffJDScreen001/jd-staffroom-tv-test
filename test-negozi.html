@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JD Staffroom TV - Test negozi</title>
+<style>
+  body {
+    margin: 0;
+    background: #111;
+    color: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    text-align: center;
+  }
+  .box {
+    padding: 35px;
+    max-width: 850px;
+  }
+  h1 {
+    font-size: 40px;
+    margin-bottom: 20px;
+  }
+  #nome {
+    font-size: 28px;
+    color: #f5d547;
+  }
+  #codice {
+    font-size: 22px;
+    margin-top: 15px;
+  }
+</style>
+</head>
+<body>
+
+<div class="box">
+  <h1>JD STAFFROOM TV</h1>
+  <div id="nome">Verifica negozio...</div>
+  <div id="codice"></div>
+</div>
+
+<script>
+async function verificaNegozio() {
+  const parametri = new URLSearchParams(window.location.search);
+  const branch = parametri.get("store");
+
+  if (!branch) {
+    document.getElementById("nome").textContent =
+      "Nessun codice negozio specificato";
+    return;
+  }
+
+  try {
+    const risposta = await fetch(
+      "negozi.json?t=" + Date.now(),
+      { cache: "no-store" }
+    );
+
+    if (!risposta.ok) throw new Error("File non disponibile");
+
+    const dati = await risposta.json();
+
+    const negozio = dati.negozi.find(
+      n => String(n.id) === String(branch)
+    );
+
+    if (!negozio) {
+      document.getElementById("nome").textContent =
+        "Negozio non riconosciuto";
+      return;
+    }
+
+    if (!negozio.attivo) {
+      document.getElementById("nome").textContent =
+        "Negozio disattivato";
+      return;
+    }
+
+    document.getElementById("nome").textContent = negozio.nome;
+    document.getElementById("codice").textContent =
+      "Branch: " + negozio.id;
+
+  } catch (errore) {
+    document.getElementById("nome").textContent =
+      "Errore nel caricamento dell'elenco negozi";
+  }
+}
+
+verificaNegozio();
+</script>
+
+</body>
+</html>
