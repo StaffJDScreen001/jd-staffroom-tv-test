@@ -2,110 +2,253 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>JD Staffroom TV | Admin</title>
+
 <style>
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: #f3f5f7;
-    color: #17212b;
-    font-family: Arial, sans-serif;
-  }
-  header {
-    background: #111;
-    color: white;
-    padding: 22px;
-    text-align: center;
-  }
-  header h1 { margin: 0; font-size: 25px; }
-  header p { color: #ddd; margin-bottom: 0; }
-  main { max-width: 850px; margin: 25px auto; padding: 0 15px; }
-  section {
-    background: white;
-    padding: 22px;
-    margin-bottom: 20px;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px #00000012;
-  }
-  h2 { margin-top: 0; font-size: 20px; }
-  label { display: block; margin: 12px 0 6px; font-weight: bold; }
-  input {
-    width: 100%;
-    padding: 11px;
-    border: 1px solid #bbb;
-    border-radius: 6px;
-    font-size: 15px;
-  }
-  button {
-    background: #111;
-    color: white;
-    border: none;
-    padding: 12px 17px;
-    border-radius: 6px;
-    cursor: pointer;
-    margin-top: 12px;
-  }
-  button:disabled { opacity: .5; cursor: not-allowed; }
-  button.danger { background: #b42318; }
-  .item {
-    border-top: 1px solid #ddd;
-    padding: 15px 0;
-    overflow-wrap: anywhere;
-  }
-  .item strong { display: block; margin-bottom: 5px; }
-  .item input { max-width: 130px; }
-  .hint { color: #58636f; font-size: 13px; line-height: 1.5; }
-  #stato { padding: 12px; margin-bottom: 18px; border-radius: 6px; }
-  .ok { background: #dcfce7; }
-  .errore { background: #fee2e2; }
-  .info { background: #e0f2fe; }
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:#f3f5f7;
+  color:#18212a;
+  font:16px Arial,sans-serif;
+}
+
+header {
+  background:#111;
+  color:white;
+  text-align:center;
+  padding:22px;
+}
+
+header h1 {
+  margin:0;
+  font-size:26px;
+}
+
+header p {
+  margin:8px 0 0;
+  color:#ddd;
+}
+
+main {
+  max-width:900px;
+  margin:24px auto;
+  padding:0 14px;
+}
+
+section {
+  background:white;
+  border-radius:10px;
+  padding:20px;
+  margin-bottom:18px;
+  box-shadow:0 2px 8px #0001;
+}
+
+h2 {
+  font-size:20px;
+  margin-top:0;
+}
+
+label {
+  display:block;
+  font-weight:bold;
+  margin:12px 0 6px;
+}
+
+input,select {
+  font:inherit;
+  border:1px solid #aeb6c0;
+  border-radius:6px;
+  padding:10px;
+  max-width:100%;
+}
+
+input[type=password],
+input[type=file],
+input[type=search] {
+  width:100%;
+}
+
+input[type=number] {
+  width:120px;
+}
+
+button {
+  font:inherit;
+  background:#111;
+  color:white;
+  border:0;
+  border-radius:6px;
+  padding:11px 14px;
+  margin:8px 8px 0 0;
+  cursor:pointer;
+}
+
+button:disabled {
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+button.danger {
+  background:#aa251d;
+}
+
+button.secondary {
+  background:#425466;
+}
+
+.hint {
+  font-size:13px;
+  color:#505b66;
+  line-height:1.5;
+}
+
+.item {
+  padding:16px 0;
+  border-top:1px solid #ddd;
+  overflow-wrap:anywhere;
+}
+
+.item strong {
+  display:block;
+  margin-bottom:6px;
+}
+
+.status {
+  padding:13px;
+  border-radius:7px;
+  margin-bottom:18px;
+  white-space:pre-wrap;
+}
+
+.info { background:#dff1fd; }
+.ok { background:#d9f8e2; }
+.error { background:#ffe0de; }
+
+.recipients {
+  border:1px solid #ccd3da;
+  border-radius:8px;
+  padding:12px;
+  margin:10px 0;
+}
+
+.storelist {
+  max-height:210px;
+  overflow:auto;
+  border:1px solid #ccd3da;
+  padding:8px;
+  border-radius:6px;
+}
+
+.storelist label {
+  font-weight:normal;
+  margin:5px 0;
+  display:flex;
+  gap:9px;
+  align-items:flex-start;
+}
+
+.storelist input {
+  margin-top:3px;
+}
+
+.hidden {
+  display:none!important;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline:3px solid #1474bf;
+  outline-offset:2px;
+}
 </style>
 </head>
+
 <body>
 
 <header>
-  <h1>JD STAFFROOM TV</h1>
-  <p>Pannello di gestione contenuti</p>
+<h1>JD STAFFROOM TV</h1>
+<p>Gestione contenuti e destinatari</p>
 </header>
 
 <main>
-  <div id="stato" class="info" role="status" aria-live="polite">
-    Inserisci il token per iniziare.
-  </div>
 
-  <section>
-    <h2>1. Accesso</h2>
-    <label for="token">Token GitHub</label>
-    <input id="token" type="password"
-           autocomplete="off" placeholder="Incolla il token">
-    <button id="accedi">Accedi</button>
-    <button id="esci" type="button" disabled>Esci</button>
-    <p class="hint">
-      Il token rimane soltanto nella memoria di questa pagina.
-      Non viene salvato nel repository.
-    </p>
-  </section>
+<div id="stato" class="status info" role="status" aria-live="polite">
+Inserisci il token GitHub per iniziare.
+</div>
 
-  <section>
-    <h2>2. Carica un nuovo contenuto</h2>
-    <label for="file">Seleziona immagine o video</label>
-    <input id="file" type="file"
-           accept=".jpg,.jpeg,.png,.webp,.mp4">
-    <label for="durata">Durata immagine (secondi)</label>
-    <input id="durata" type="number" min="1" max="3600" value="15">
-    <button id="carica" disabled>Carica e pubblica</button>
-    <p class="hint">
-      Per la prova usa file piccoli, preferibilmente sotto 10 MB.
-      Video MP4 H.264, senza audio nella riproduzione TV.
-    </p>
-  </section>
+<section>
+<h2>1. Accesso</h2>
 
-  <section>
-    <h2>3. Contenuti pubblicati</h2>
-    <div id="elenco">Effettua l'accesso per vedere i contenuti.</div>
-    <button id="salva" disabled>Salva le durate</button>
-  </section>
+<label for="token">Token GitHub</label>
+
+<input id="token"
+       type="password"
+       autocomplete="off"
+       placeholder="Incolla il token">
+
+<button type="button" id="accedi">Accedi</button>
+
+<button type="button" id="esci"
+        class="secondary" disabled>Esci</button>
+
+<p class="hint">
+Il token resta soltanto nella memoria di questa scheda.
+Non viene salvato nel repository.
+Utilizza il pannello soltanto per contenuti non riservati.
+</p>
+</section>
+
+<section>
+<h2>2. Carica un contenuto</h2>
+
+<label for="file">Immagine o video</label>
+
+<input id="file"
+       type="file"
+       accept=".jpg,.jpeg,.png,.webp,.mp4">
+
+<label for="durata">Durata immagine (secondi)</label>
+
+<input id="durata"
+       type="number"
+       min="1"
+       max="3600"
+       value="15">
+
+<div id="destNuovo"></div>
+
+<button type="button" id="carica" disabled>
+Carica e pubblica
+</button>
+
+<p class="hint">
+Per il test utilizza file fino a 10 MB.
+Per i video è consigliato MP4 H.264.
+</p>
+</section>
+
+<section>
+<h2>3. Contenuti pubblicati</h2>
+
+<p class="hint">
+Puoi modificare durata e destinatari dei contenuti.
+Dopo le modifiche premi "Salva modifiche".
+</p>
+
+<div id="elenco">
+Effettua l'accesso per visualizzare i contenuti.
+</div>
+
+<button type="button" id="salva" disabled>
+Salva modifiche
+</button>
+
+</section>
+
 </main>
 
 <script>
@@ -114,102 +257,269 @@
 const OWNER = "staffjdscreen001";
 const REPO = "jd-staffroom-tv-test";
 const BRANCH = "main";
-const API = `https://api.github.com/repos/${OWNER}/${REPO}/contents/`;
 
-let token = "";
-let contenuti = [];
-let shaJson = "";
-let occupato = false;
+const API =
+  `https://api.github.com/repos/${OWNER}/${REPO}/contents/`;
 
 const $ = id => document.getElementById(id);
 
-function messaggio(testo, tipo = "info") {
+let token = "";
+let contenuti = [];
+let negozi = [];
+let shaJson = "";
+let busy = false;
+
+function stato(testo, tipo = "info") {
   $("stato").textContent = testo;
-  $("stato").className = tipo;
+  $("stato").className = "status " + tipo;
 }
 
 function controlli() {
-  const attivo = Boolean(token) && !occupato;
-  $("accedi").disabled = occupato;
-  $("esci").disabled = !token || occupato;
+  const attivo = Boolean(token) && !busy;
+
+  $("accedi").disabled = busy;
+  $("esci").disabled = !token || busy;
   $("carica").disabled = !attivo;
   $("salva").disabled = !attivo;
 }
 
-function codificaFile(nome) {
-  return nome.split("/").map(encodeURIComponent).join("/");
+function codificaPercorso(percorso) {
+  return percorso
+    .split("/")
+    .map(encodeURIComponent)
+    .join("/");
 }
 
 async function richiesta(percorso, opzioni = {}) {
-  const risposta = await fetch(API + codificaFile(percorso), {
-    ...opzioni,
-    headers: {
-      "Authorization": `Bearer ${token}`,
-      "Accept": "application/vnd.github+json",
-      "X-GitHub-Api-Version": "2022-11-28",
-      "Content-Type": "application/json",
-      ...(opzioni.headers || {})
+  const risposta = await fetch(
+    API + codificaPercorso(percorso),
+    {
+      ...opzioni,
+      headers: {
+        "Authorization": `Bearer ${token}`,
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "Content-Type": "application/json",
+        ...(opzioni.headers || {})
+      }
     }
-  });
+  );
 
   if (!risposta.ok) {
     let dettaglio = "";
+
     try {
       const errore = await risposta.json();
       dettaglio = errore.message || "";
     } catch (_) {}
-    throw new Error(`GitHub ${risposta.status}: ${dettaglio}`);
+
+    throw new Error(
+      `GitHub ${risposta.status}: ${dettaglio}`
+    );
   }
 
-  return risposta.status === 204 ? null : risposta.json();
+  return risposta.status === 204
+    ? null
+    : risposta.json();
 }
 
-function base64DaTesto(testo) {
+function testoBase64(testo) {
   const bytes = new TextEncoder().encode(testo);
   let binario = "";
-  for (const byte of bytes) binario += String.fromCharCode(byte);
+
+  for (let i = 0; i < bytes.length; i += 8192) {
+    binario += String.fromCharCode(
+      ...bytes.subarray(i, i + 8192)
+    );
+  }
+
   return btoa(binario);
 }
 
-function testoDaBase64(base64) {
-  const binario = atob(base64.replace(/\s/g, ""));
-  const bytes = Uint8Array.from(binario, c => c.charCodeAt(0));
+function decodificaBase64(testo) {
+  const binario = atob(testo.replace(/\s/g, ""));
+
+  const bytes = Uint8Array.from(
+    binario,
+    c => c.charCodeAt(0)
+  );
+
   return new TextDecoder().decode(bytes);
 }
 
-async function caricaElenco() {
-  const risultato = await richiesta("contenuti.json");
-  const dati = JSON.parse(testoDaBase64(risultato.content));
+async function leggiJSON(nome) {
+  const risultato = await richiesta(nome);
 
-  if (!Array.isArray(dati.contenuti)) {
-    throw new Error("Formato di contenuti.json non valido");
-  }
-
-  contenuti = dati.contenuti;
-  shaJson = risultato.sha;
-  disegnaElenco();
+  return {
+    dati: JSON.parse(
+      decodificaBase64(risultato.content)
+    ),
+    sha: risultato.sha
+  };
 }
 
-async function salvaElenco(messaggioCommit) {
-  const dati = JSON.stringify({ contenuti }, null, 2);
-  const risultato = await richiesta("contenuti.json", {
-    method: "PUT",
-    body: JSON.stringify({
-      message: messaggioCommit,
-      content: base64DaTesto(dati),
-      sha: shaJson,
-      branch: BRANCH
-    })
+function creaDestinatari(valore) {
+  const contenitore = document.createElement("div");
+  contenitore.className = "recipients";
+
+  const titolo = document.createElement("label");
+  titolo.textContent = "Destinatari";
+  contenitore.append(titolo);
+
+  const menu = document.createElement("select");
+
+  [
+    ["tutti", "Tutte le sedi"],
+    ["selezione", "Sedi selezionate"]
+  ].forEach(([valore, testo]) => {
+    const opzione = document.createElement("option");
+    opzione.value = valore;
+    opzione.textContent = testo;
+    menu.append(opzione);
   });
-  shaJson = risultato.content.sha;
+
+  contenitore.append(menu);
+
+  const ricerca = document.createElement("input");
+  ricerca.type = "search";
+  ricerca.placeholder = "Cerca codice o nome negozio";
+  ricerca.setAttribute(
+    "aria-label",
+    "Cerca negozio"
+  );
+
+  const elenco = document.createElement("div");
+  elenco.className = "storelist";
+
+  const selezionati = new Set(
+    (Array.isArray(valore) ? valore : [])
+      .map(String)
+      .filter(v => v !== "tutti")
+  );
+
+  function disegnaNegozi() {
+    elenco.replaceChildren();
+
+    const filtro = ricerca.value
+      .trim()
+      .toLowerCase();
+
+    const risultati = negozi.filter(n =>
+      n.attivo === true &&
+      `${n.id} ${n.nome}`
+        .toLowerCase()
+        .includes(filtro)
+    );
+
+    risultati.forEach(negozio => {
+      const etichetta =
+        document.createElement("label");
+
+      const casella =
+        document.createElement("input");
+
+      casella.type = "checkbox";
+      casella.value = negozio.id;
+      casella.checked =
+        selezionati.has(negozio.id);
+
+      casella.addEventListener("change", () => {
+        if (casella.checked) {
+          selezionati.add(negozio.id);
+        } else {
+          selezionati.delete(negozio.id);
+        }
+      });
+
+      etichetta.append(
+        casella,
+        document.createTextNode(
+          `${negozio.id} - ${negozio.nome}`
+        )
+      );
+
+      elenco.append(etichetta);
+    });
+
+    if (!risultati.length) {
+      elenco.textContent =
+        "Nessuna sede trovata.";
+    }
+  }
+
+  function cambiaModalita() {
+    const nascosto =
+      menu.value !== "selezione";
+
+    ricerca.classList.toggle(
+      "hidden",
+      nascosto
+    );
+
+    elenco.classList.toggle(
+      "hidden",
+      nascosto
+    );
+  }
+
+  menu.value =
+    Array.isArray(valore) &&
+    valore.length > 0 &&
+    !valore.includes("tutti")
+      ? "selezione"
+      : "tutti";
+
+  menu.addEventListener(
+    "change",
+    cambiaModalita
+  );
+
+  ricerca.addEventListener(
+    "input",
+    disegnaNegozi
+  );
+
+  contenitore.append(ricerca, elenco);
+
+  disegnaNegozi();
+  cambiaModalita();
+
+  contenitore.getValue = () => {
+    if (menu.value === "tutti") {
+      return ["tutti"];
+    }
+
+    const ids = [...selezionati].filter(
+      id => negozi.some(
+        n => n.id === id && n.attivo === true
+      )
+    );
+
+    if (!ids.length) {
+      throw new Error(
+        "Seleziona almeno una sede."
+      );
+    }
+
+    return ids;
+  };
+
+  return contenitore;
 }
 
 function disegnaElenco() {
   const elenco = $("elenco");
   elenco.replaceChildren();
 
-  if (contenuti.length === 0) {
-    elenco.textContent = "Nessun contenuto pubblicato.";
+  if (!token) {
+    elenco.textContent =
+      "Effettua l'accesso per visualizzare i contenuti.";
+    return;
+  }
+
+  if (!contenuti.length) {
+    elenco.textContent =
+      "Nessun contenuto pubblicato.";
     return;
   }
 
@@ -219,157 +529,423 @@ function disegnaElenco() {
 
     const nome = document.createElement("strong");
     nome.textContent = item.file;
+    riga.append(nome);
 
-    const tipo = document.createElement("div");
-    tipo.textContent = item.tipo === "video" ? "Video" : "Immagine";
+    const tipo = document.createElement("span");
+    tipo.textContent =
+      item.tipo === "video"
+        ? "Video"
+        : "Immagine";
 
-    riga.append(nome, tipo);
+    riga.append(tipo);
 
     if (item.tipo === "immagine") {
-      const etichetta = document.createElement("label");
-      etichetta.textContent = "Durata in secondi";
-      const durata = document.createElement("input");
+      const etichetta =
+        document.createElement("label");
+
+      etichetta.textContent =
+        "Durata in secondi";
+
+      const durata =
+        document.createElement("input");
+
       durata.type = "number";
       durata.min = "1";
       durata.max = "3600";
       durata.value = item.durata || 15;
+      durata.className = "durataItem";
       durata.dataset.indice = indice;
-      durata.className = "durata-item";
+
       riga.append(etichetta, durata);
     }
 
-    const elimina = document.createElement("button");
+    const destinatari =
+      creaDestinatari(item.destinatari);
+
+    destinatari.dataset.indice = indice;
+    destinatari.classList.add(
+      "destinatariItem"
+    );
+
+    riga.append(destinatari);
+
+    const elimina =
+      document.createElement("button");
+
     elimina.type = "button";
     elimina.className = "danger";
-    elimina.textContent = "Elimina contenuto";
-    elimina.disabled = occupato;
-    elimina.addEventListener("click", () => eliminaContenuto(indice));
+    elimina.textContent =
+      "Rimuovi dalla rotazione";
+
+    elimina.disabled = busy;
+
+    elimina.addEventListener(
+      "click",
+      () => eliminaContenuto(indice)
+    );
+
     riga.append(elimina);
     elenco.append(riga);
   });
 }
 
-function leggiDurate() {
-  document.querySelectorAll(".durata-item").forEach(input => {
+function raccogliModifiche() {
+  const aggiornati = contenuti.map(
+    item => ({ ...item })
+  );
+
+  document.querySelectorAll(
+    ".durataItem"
+  ).forEach(input => {
     const numero = Number(input.value);
-    if (!Number.isInteger(numero) || numero < 1 || numero > 3600) {
-      throw new Error("La durata deve essere tra 1 e 3600 secondi.");
+
+    if (
+      !Number.isInteger(numero) ||
+      numero < 1 ||
+      numero > 3600
+    ) {
+      throw new Error(
+        "La durata deve essere tra 1 e 3600 secondi."
+      );
     }
-    contenuti[Number(input.dataset.indice)].durata = numero;
+
+    aggiornati[
+      Number(input.dataset.indice)
+    ].durata = numero;
   });
+
+  document.querySelectorAll(
+    ".destinatariItem"
+  ).forEach(elemento => {
+    aggiornati[
+      Number(elemento.dataset.indice)
+    ].destinatari = elemento.getValue();
+  });
+
+  return aggiornati;
+}
+
+async function salvaElenco(
+  nuoviContenuti,
+  messaggioCommit
+) {
+  const attuale =
+    await leggiJSON("contenuti.json");
+
+  if (attuale.sha !== shaJson) {
+    throw new Error(
+      "I contenuti sono stati modificati. " +
+      "Ricarica il pannello prima di salvare."
+    );
+  }
+
+  const testo = JSON.stringify(
+    { contenuti: nuoviContenuti },
+    null,
+    2
+  );
+
+  const risultato = await richiesta(
+    "contenuti.json",
+    {
+      method: "PUT",
+      body: JSON.stringify({
+        message: messaggioCommit,
+        content: testoBase64(testo),
+        sha: shaJson,
+        branch: BRANCH
+      })
+    }
+  );
+
+  shaJson = risultato.content.sha;
+  contenuti = nuoviContenuti;
 }
 
 async function esegui(azione) {
-  if (occupato) return;
-  occupato = true;
+  if (busy) return;
+
+  busy = true;
   controlli();
+
   try {
     await azione();
   } catch (errore) {
-    messaggio(errore.message, "errore");
+    stato(errore.message, "error");
   } finally {
-    occupato = false;
+    busy = false;
     controlli();
     disegnaElenco();
   }
 }
 
-$("accedi").addEventListener("click", () => esegui(async () => {
-  const valore = $("token").value.trim();
-  if (!valore) throw new Error("Inserisci il token GitHub.");
-  token = valore;
-  $("token").value = "";
-  try {
-    await caricaElenco();
-    messaggio("Accesso riuscito. Contenuti caricati.", "ok");
-  } catch (errore) {
+$("accedi").addEventListener(
+  "click",
+  () => esegui(async () => {
+    const valore =
+      $("token").value.trim();
+
+    if (!valore) {
+      throw new Error(
+        "Inserisci il token GitHub."
+      );
+    }
+
+    token = valore;
+    $("token").value = "";
+
+    try {
+      const [rispostaContenuti, rispostaNegozi] =
+        await Promise.all([
+          leggiJSON("contenuti.json"),
+          leggiJSON("negozi.json")
+        ]);
+
+      if (
+        !Array.isArray(
+          rispostaContenuti.dati.contenuti
+        ) ||
+        !Array.isArray(
+          rispostaNegozi.dati.negozi
+        )
+      ) {
+        throw new Error(
+          "Formato JSON non valido."
+        );
+      }
+
+      negozi = rispostaNegozi.dati.negozi.map(
+        n => ({
+          ...n,
+          id: String(n.id)
+        })
+      );
+
+      contenuti =
+        rispostaContenuti.dati.contenuti;
+
+      shaJson = rispostaContenuti.sha;
+
+      $("destNuovo").replaceChildren(
+        creaDestinatari(["tutti"])
+      );
+
+      const attivi = negozi.filter(
+        n => n.attivo === true
+      ).length;
+
+      stato(
+        `Accesso riuscito. ${attivi} sedi attive.`,
+        "ok"
+      );
+
+    } catch (errore) {
+      token = "";
+      throw errore;
+    }
+  })
+);
+
+$("esci").addEventListener(
+  "click",
+  () => {
     token = "";
-    throw errore;
+    contenuti = [];
+    negozi = [];
+    shaJson = "";
+
+    $("destNuovo").replaceChildren();
+
+    disegnaElenco();
+    controlli();
+
+    stato("Sessione terminata.");
   }
-}));
+);
 
-$("esci").addEventListener("click", () => {
-  token = "";
-  contenuti = [];
-  shaJson = "";
-  $("elenco").textContent = "Effettua l'accesso per vedere i contenuti.";
-  controlli();
-  messaggio("Sessione terminata.");
-});
+$("salva").addEventListener(
+  "click",
+  () => esegui(async () => {
+    const aggiornati =
+      raccogliModifiche();
 
-$("salva").addEventListener("click", () => esegui(async () => {
-  leggiDurate();
-  await salvaElenco("Aggiorna durate Staffroom TV");
-  messaggio("Durate salvate. Attendi la pubblicazione GitHub Pages.", "ok");
-}));
+    await salvaElenco(
+      aggiornati,
+      "Aggiorna destinatari Staffroom TV"
+    );
 
-$("carica").addEventListener("click", () => esegui(async () => {
-  const file = $("file").files[0];
-  if (!file) throw new Error("Seleziona un file.");
+    stato(
+      "Modifiche salvate. Attendi l'aggiornamento delle TV.",
+      "ok"
+    );
+  })
+);
 
-  const estensione = file.name.split(".").pop().toLowerCase();
-  const immagini = ["jpg", "jpeg", "png", "webp"];
-  const tipo = immagini.includes(estensione) ? "immagine" :
-               estensione === "mp4" ? "video" : null;
+$("carica").addEventListener(
+  "click",
+  () => esegui(async () => {
+    const file = $("file").files[0];
 
-  if (!tipo) throw new Error("Formato non supportato.");
-  if (file.size > 10 * 1024 * 1024) {
-    throw new Error("Per questa prova il file deve essere sotto 10 MB.");
-  }
+    if (!file) {
+      throw new Error(
+        "Seleziona un file."
+      );
+    }
 
-  leggiDurate();
+    const estensione = file.name
+      .split(".")
+      .pop()
+      .toLowerCase();
 
-  const nome = `media/${Date.now()}-${file.name.replace(
-    /[^a-zA-Z0-9._-]/g, "_"
-  )}`;
+    const formatiImmagine = [
+      "jpg", "jpeg", "png", "webp"
+    ];
 
-  const buffer = await file.arrayBuffer();
-  const bytes = new Uint8Array(buffer);
-  let binario = "";
-  for (let i = 0; i < bytes.length; i += 8192) {
-    binario += String.fromCharCode(...bytes.subarray(i, i + 8192));
-  }
+    const tipo =
+      formatiImmagine.includes(estensione)
+        ? "immagine"
+        : estensione === "mp4"
+          ? "video"
+          : null;
 
-  messaggio("Caricamento file in corso...");
+    if (!tipo) {
+      throw new Error(
+        "Formato non supportato."
+      );
+    }
 
-  await richiesta(nome, {
-    method: "PUT",
-    body: JSON.stringify({
-      message: `Carica ${file.name}`,
-      content: btoa(binario),
-      branch: BRANCH
-    })
-  });
+    if (
+      file.size === 0 ||
+      file.size > 10 * 1024 * 1024
+    ) {
+      throw new Error(
+        "Il file non deve superare 10 MB."
+      );
+    }
 
-  const durata = Number($("durata").value);
-  if (tipo === "immagine" &&
-      (!Number.isInteger(durata) || durata < 1 || durata > 3600)) {
-    throw new Error("Durata non valida. Il file è stato caricato ma non pubblicato.");
-  }
+    const durata =
+      Number($("durata").value);
 
-  contenuti.push({
-    tipo,
-    file: nome,
-    ...(tipo === "immagine" ? { durata } : {})
-  });
+    if (
+      tipo === "immagine" &&
+      (
+        !Number.isInteger(durata) ||
+        durata < 1 ||
+        durata > 3600
+      )
+    ) {
+      throw new Error(
+        "Durata non valida."
+      );
+    }
 
-  await salvaElenco(`Pubblica ${file.name}`);
-  $("file").value = "";
-  messaggio("Contenuto pubblicato. Attendi l'aggiornamento delle TV.", "ok");
-}));
+    const destinatari =
+      $("destNuovo")
+        .firstElementChild
+        .getValue();
+
+    const esistenti =
+      raccogliModifiche();
+
+    const nome =
+      `media/${Date.now()}-` +
+      file.name.replace(
+        /[^a-zA-Z0-9._-]/g,
+        "_"
+      );
+
+    const bytes = new Uint8Array(
+      await file.arrayBuffer()
+    );
+
+    let binario = "";
+
+    for (
+      let i = 0;
+      i < bytes.length;
+      i += 8192
+    ) {
+      binario += String.fromCharCode(
+        ...bytes.subarray(i, i + 8192)
+      );
+    }
+
+    stato(
+      "Caricamento in corso..."
+    );
+
+    await richiesta(nome, {
+      method: "PUT",
+      body: JSON.stringify({
+        message: `Carica ${file.name}`,
+        content: btoa(binario),
+        branch: BRANCH
+      })
+    });
+
+    const nuovo = {
+      tipo: tipo,
+      file: nome,
+      destinatari: destinatari
+    };
+
+    if (tipo === "immagine") {
+      nuovo.durata = durata;
+    }
+
+    const aggiornati = [
+      ...esistenti,
+      nuovo
+    ];
+
+    await salvaElenco(
+      aggiornati,
+      `Pubblica ${file.name}`
+    );
+
+    $("file").value = "";
+
+    $("destNuovo").replaceChildren(
+      creaDestinatari(["tutti"])
+    );
+
+    stato(
+      "Contenuto pubblicato. Attendi l'aggiornamento delle TV.",
+      "ok"
+    );
+  })
+);
 
 async function eliminaContenuto(indice) {
-  if (!confirm("Rimuovere questo contenuto dalla rotazione?")) return;
+  if (
+    !confirm(
+      "Rimuovere questo contenuto dalla rotazione? " +
+      "Il file resterà su GitHub."
+    )
+  ) {
+    return;
+  }
 
   await esegui(async () => {
-    leggiDurate();
-    contenuti.splice(indice, 1);
-    await salvaElenco("Rimuovi contenuto Staffroom TV");
-    messaggio("Contenuto rimosso dalla rotazione.", "ok");
+    const aggiornati =
+      raccogliModifiche();
+
+    aggiornati.splice(indice, 1);
+
+    await salvaElenco(
+      aggiornati,
+      "Rimuovi contenuto Staffroom TV"
+    );
+
+    stato(
+      "Contenuto rimosso dalla rotazione.",
+      "ok"
+    );
   });
 }
 
 controlli();
 </script>
+
 </body>
 </html>
