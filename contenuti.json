@@ -3,15 +3,32 @@
     {
       "tipo": "immagine",
       "file": "a7b9d3bf-f1da-4c61-9881-fadd9273d511.jpg",
-      "durata": 15
+      "durata": 15,
+      "destinatari": [
+        "tutti"
+      ]
     },
     {
       "tipo": "video",
-      "file": "INIZIATIVE schermi.mp4"
+      "file": "INIZIATIVE schermi.mp4",
+      "destinatari": [
+        "tutti"
+      ]
     },
     {
       "tipo": "immagine",
       "file": "media/1798468583454-Marrocco.jpeg",
+      "durata": 10,
+      "destinatari": [
+        "tutti"
+      ]
+    },
+    {
+      "tipo": "immagine",
+      "file": "media/1798636706544-IMG_8751.jpg",
+      "destinatari": [
+        "1065"
+      ],
       "durata": 10
     }
   ]
